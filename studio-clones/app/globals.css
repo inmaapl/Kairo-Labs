@@ -1,0 +1,30 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120c1c);--ink:light-dark(#17121f,#f1ecf8);--mut:light-dark(#5d5568,#b6abc6);--brand:light-dark(#6b2bd9,#b98cff);--soft:light-dark(#efe6ff,#21172f);--line:light-dark(#e2d8f2,#33264a);--ok:light-dark(#0f7a4a,#5fd39b);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:1340px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);margin:0;font-weight:800;line-height:1.1}
+h2{font-size:20px;margin:28px 0 12px;border-top:2px solid var(--brand);padding-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.panel{background:var(--soft);border-radius:14px;padding:16px;margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+textarea{width:100%;resize:vertical}
+button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card.publicado{opacity:.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--brand)}
+.badge.publicado{color:var(--ok)}.badge.error{color:var(--bad)}
+.err{color:var(--bad);font-size:13px;white-space:pre-wrap}
+video{width:100%;max-height:420px;border-radius:10px;background:#000}
+.login{max-width:360px;margin:15vh auto;display:flex;flex-direction:column;gap:12px;padding:0 16px}
+.brand{margin:0 0 2px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+label.inline{flex-direction:row;align-items:center;gap:8px}
+.card.add{border-style:dashed;justify-content:center}
+.panel.form{margin-top:20px}
