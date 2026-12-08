@@ -24,6 +24,10 @@ Vienen de dos conversaciones anteriores. Las rutas `/tmp/...` que aparecen en el
 
 - Dirección de contenido, Cristina, publicación en Meta y calendario: @docs/HANDOFF_direccion_contenido.md
 - App Studio Clones (código en `studio-clones/`): @studio-clones/docs/HANDOFF.md
+- Manual del equipo (reglas de trabajo; su «prioridad» está superada por este archivo): @docs/manual-del-equipo.md
+
+## Marca
+Logos de Kairo Labs en `assets/marca/`: `kairo-labs-logo-principal.png`, `kairo-labs-logo-negativo.png` (fondo oscuro), `kairo-labs-perfil-redes.png` (foto de perfil).
 
 ## Mantener este archivo vivo
 Cuando decidamos algo importante (nombre de la cuenta, nuevo clon, cambio de estrategia, tareas hechas), actualiza este CLAUDE.md o el traspaso correspondiente y súbelo al repositorio.
