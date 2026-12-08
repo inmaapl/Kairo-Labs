@@ -1,0 +1,366 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+/* VOICE everyday, warm   IDEA Kairo Labs command centre: an isometric toy office plus a content calendar to approve
+   PICTURE the office scene, full width   COLOUR warm wood floor, cream walls, one hue per department
+   TYPE Anthropic serif title + sans   LAYOUT KPIs, office, calendar of posts, corkboard + desk, growth, diary */
+.ko{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.ko h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.ko h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.ko-lead{font-size:17px;margin:var(--cds-gap-sm) 0 0;max-width:62ch}
+.ko-lead b{font-variant-numeric:tabular-nums}
+.ko-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:4px 0 0}
+.ko-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:var(--cds-gap-md)}
+.ko-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);display:grid;gap:2px}
+.ko-kpi b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:32px;font-variant-numeric:tabular-nums;line-height:1.1}
+.ko-scene{position:relative;border-radius:var(--cds-radius);overflow:hidden;background:linear-gradient(#dfe9f2,#eef3f7);min-height:200px}
+.ko-scene svg{display:block;width:100%;height:auto}
+.ko-tag{position:absolute;transform:translate(-50%,0);background:#fff;color:#1d2430;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.2);cursor:pointer;border:0;font-family:inherit}
+.ko-tag[aria-pressed=true]{outline:2px solid #1d2430}
+.ko-bub{position:absolute;transform:translate(-50%,-100%);max-width:min(200px,34%);background:#fff;color:#1d2430;border-radius:10px;padding:6px 9px;font-size:12px;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.18);pointer-events:none}
+.ko-bub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.ko-bub small{display:block;color:#5b6573;font-size:11px}
+.ko-note-count{position:absolute;transform:translate(-50%,-50%);background:#e5484d;color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;font-weight:700;padding:0 6px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+@media(max-width:620px){.ko-bub{display:none}.ko-tag{font-size:11px;padding:2px 7px}}
+@media (prefers-reduced-motion:no-preference){
+.ko-busy .ko-arm{animation:ko-type .5s ease-in-out infinite alternate}
+.ko-busy .ko-arm2{animation:ko-type .5s ease-in-out .25s infinite alternate}
+.ko-busy .ko-screen{animation:ko-glow 1.6s ease-in-out infinite alternate}
+.ko-lamp-on{animation:ko-glow 1.2s ease-in-out infinite alternate}}
+@keyframes ko-type{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes ko-glow{from{opacity:.55}to{opacity:1}}
+.ko-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.ko-cal{display:grid;gap:var(--cds-gap-lg);margin-top:var(--cds-gap-md)}
+.ko-week h3{font-size:15px;font-weight:var(--cds-font-weight-medium);margin:0 0 8px;color:var(--color-fg-muted)}
+.ko-posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--cds-gap-md);list-style:none;margin:0;padding:0}
+.ko-post{border:1px solid var(--color-border-line);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--color-bg);border-left:5px solid #7357d8}
+.ko-post[data-f=video]{border-left-color:#c6f36b}
+.ko-post .when{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--color-fg-muted)}
+.ko-post .when b{color:var(--color-fg);font-variant-numeric:tabular-nums}
+.ko-post .tit{font-weight:600;font-size:15px;line-height:1.3}
+.ko-post .hook{font-size:14px;color:var(--color-fg-muted)}
+.ko-post a{color:inherit}
+.ko-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ko-chip{flex:none;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--color-border-line);white-space:nowrap}
+.ko-chip[data-e=en_curso],.ko-chip[data-e=en_produccion]{border-color:var(--color-warn);color:var(--color-warn)}
+.ko-chip[data-e=aprobacion],.ko-chip[data-e=pendiente_aprobacion],.ko-chip[data-e=cambios]{border-color:var(--color-bad);color:var(--color-bad)}
+.ko-chip[data-e=hecho],.ko-chip[data-e=aprobado],.ko-chip[data-e=publicado]{border-color:var(--color-ok);color:var(--color-ok)}
+.ko-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ko-btn{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--color-border-line);background:transparent;color:var(--color-fg);cursor:pointer;min-height:34px}
+.ko-btn.ok{border-color:var(--color-ok);color:var(--color-ok)}
+.ko-btn:disabled{opacity:.5}
+.ko-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--cds-gap-lg);align-items:start}
+@media(max-width:820px){.ko-row{grid-template-columns:minmax(0,1fr)}}
+.ko-cork{background:#c79a63;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px);background-size:7px 7px;border:10px solid #8a5a2b;border-radius:6px;padding:var(--cds-pad-md);min-height:180px}
+.ko-cork h2{color:#3a2410}
+.ko-cork .ko-sub{color:#4d3218}
+.ko-notes{list-style:none;margin:var(--cds-gap-md) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:var(--cds-gap-md)}
+.ko-note{position:relative;background:#fff3a6;color:#2a2410;padding:16px 12px 12px;box-shadow:0 3px 6px rgba(0,0,0,.25);display:grid;gap:8px;font-size:14px;line-height:1.35}
+.ko-note:nth-child(3n+2){background:#ffd6e0}.ko-note:nth-child(3n+3){background:#cfeefe}
+.ko-note::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e5484d;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ko-note a{color:inherit}
+.ko-note small{color:#5a4f2a}
+.ko-note .ko-who{font-size:11px;font-weight:700;color:#5a4f2a}
+.ko-ok{justify-self:start;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;border:1px solid #1f7a3d;background:#fff;color:#1f7a3d;cursor:pointer;min-height:34px}
+.ko-ok:disabled{opacity:.5}
+.ko-empty{color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+.ko-cork .ko-empty{color:#3a2410}
+.ko-list{list-style:none;margin:var(--cds-gap-sm) 0 0;padding:0;display:grid}
+.ko-item{display:flex;gap:var(--cds-gap-sm);align-items:flex-start;justify-content:space-between;padding:8px 0;border-top:1px solid var(--color-border-line)}
+.ko-item:first-child{border-top:0}
+.ko-item a{color:inherit}
+.ko-meta{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ko-chart{position:relative;min-height:200px;margin-top:var(--cds-gap-md)}
+.ko-chart svg{display:block;width:100%}
+.ko-chart text{fill:var(--cds-text-secondary);font-size:12px}
+.ko-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.ko-hist{margin:var(--cds-gap-sm) 0 0;padding:0;list-style:none;display:grid}
+.ko-hist li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:var(--cds-gap-md);padding:10px 0;border-top:1px solid var(--color-border-line)}
+.ko-hist li:first-child{border-top:0}
+@media(max-width:520px){.ko-hist li{grid-template-columns:minmax(0,1fr);gap:2px}}
+#ko-unsaved{color:var(--color-bad);font-weight:600}
+</style>
+
+<div class="ko">
+  <header id="cabecera">
+    <h1>Centro de mando Kairo Labs</h1>
+    <p class="ko-lead"><b data-draw="n-aprob" data-source="resumen" data-field="n" data-where="estado=aprobacion" class="dash-skeleton"></b> tareas y <b data-draw="n-posts-aprob" data-source="resumen_posts" data-field="n" data-where="estado=pendiente_aprobacion" class="dash-skeleton"></b> publicaciones esperan tu aprobación.</p>
+    <p class="ko-sub">Objetivo: darnos a conocer, atraer clientes y crecer en seguidores. Ritmo: 2 carruseles y 3 vídeos por semana en Instagram y Facebook. Nada se publica sin tu aprobación.</p>
+    <p id="ko-unsaved" hidden>No se ha guardado. Vuelve a intentarlo.</p>
+  </header>
+
+  <section id="resumen" class="ko-kpis" data-draw="kpis" data-source="metricas contenidos"></section>
+
+  <div class="ko-scene" id="oficina" data-draw="oficina" data-source="tareas"></div>
+
+  <section id="calendario" class="ko-card">
+    <h2>Calendario de publicaciones</h2>
+    <p class="ko-sub">Lo prepara el departamento de Redes sociales. Pulsa «Aprobar» y se publicará a la hora indicada; «Pedir cambios» lo devuelve a producción.</p>
+    <div class="ko-cal" data-draw="calendario" data-source="contenidos"></div>
+  </section>
+
+  <div class="ko-row">
+    <section class="ko-cork" id="tablero">
+      <h2>Tablero de aprobaciones</h2>
+      <p class="ko-sub">Tareas que los empleados necesitan de ti.</p>
+      <ul class="ko-notes" data-draw="notas" data-source="tareas"></ul>
+    </section>
+    <section class="ko-card" id="mesa">
+      <div data-draw="mesa" data-source="tareas"></div>
+    </section>
+  </div>
+
+  <section id="crecimiento" class="ko-card">
+    <h2>Crecimiento en redes</h2>
+    <p class="ko-sub">Seguidores de Instagram y Facebook, una medida por día registrado.</p>
+    <div class="ko-chart" data-draw="evol" data-source="metricas"></div>
+  </section>
+
+  <section id="historial" class="ko-card">
+    <h2>Diario de la oficina</h2>
+    <ol class="ko-hist" data-draw="hist" data-source="historial"></ol>
+  </section>
+</div>
+
+<script>
+{
+  const ESTADOS = {pendiente: 'Pendiente', en_curso: 'En curso', aprobacion: 'Tu aprobación', hecho: 'Hecho'};
+  const EST_POST = {idea: 'Idea', en_produccion: 'En producción', pendiente_aprobacion: 'Espera tu aprobación', aprobado: 'Aprobado · programado', publicado: 'Publicado', cambios: 'Cambios pedidos'};
+  const DEPTS = [
+    {id: 'direccion', nombre: 'Dirección', rol: 'Director · coordina, planifica y te informa', color: '#1d2430', ropa: '#2f3b52', x: 2.1, y: 1.6},
+    {id: 'marketing', nombre: 'Redes sociales', rol: 'Encargada de redes · carruseles, vídeos y calendario', color: '#7357d8', ropa: '#7357d8', x: 6.3, y: 1.6},
+    {id: 'comercial', nombre: 'Comercial', rol: 'Clientes potenciales y mensajes', color: '#1f9d55', ropa: '#1f9d55', x: 2.1, y: 5.0},
+    {id: 'producto', nombre: 'Producto', rol: 'Próximos productos · en espera', color: '#e5484d', ropa: '#e5484d', x: 6.3, y: 5.0}
+  ];
+  let elegido = 'marketing';
+  const fmt = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? '—' : Number(v).toLocaleString('es-ES');
+  const fecha = (s) => { if (!s) return ''; const d = new Date(String(s).slice(0, 10) + 'T12:00:00'); return isNaN(d) ? String(s) : d.toLocaleDateString('es-ES', {weekday: 'short', day: 'numeric', month: 'short'}); };
+  const safeUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u) ? u : null;
+  const ord = (a, b) => String(b.fecha || '').localeCompare(String(a.fecha || ''));
+  const nombreDept = (id) => (DEPTS.find((d) => d.id === id) || {nombre: id}).nombre;
+  const mark = (node, src, field, id) => { node.setAttribute('data-source', src); node.setAttribute('data-field', field); node.setAttribute('data-where', 'id=' + encodeURIComponent(id)); return node; };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const hoy = () => new Date().toLocaleDateString('sv-SE');
+
+  dash.calc('resumen', {inputs: ['tareas'], title: 'Tareas por estado', description: 'Cuenta cuántas tareas hay en cada estado.',
+    fn: (tareas) => ['pendiente', 'en_curso', 'aprobacion', 'hecho'].map((estado) => ({estado, n: tareas.filter((t) => t.estado === estado).length}))});
+  dash.calc('resumen_posts', {inputs: ['contenidos'], title: 'Publicaciones por estado', description: 'Cuenta cuántas publicaciones hay en cada estado.',
+    fn: (posts) => ['idea', 'en_produccion', 'pendiente_aprobacion', 'aprobado', 'publicado', 'cambios'].map((estado) => ({estado, n: posts.filter((p) => p.estado === estado).length}))});
+
+  for (const [name, src, est] of [['n-aprob', 'resumen', 'aprobacion'], ['n-posts-aprob', 'resumen_posts', 'pendiente_aprobacion']]) {
+    dash.draw(name, (node) => {
+      const r = dash.data(src);
+      if (r.status === 'loading') return;
+      node.classList.remove('dash-skeleton');
+      const row = r.status === 'ok' ? (r.data || []).find((x) => x.estado === est) : null;
+      node.textContent = row ? String(row.n) : '—';
+    });
+  }
+
+  async function guardar(path, id, row, btn) {
+    btn.disabled = true;
+    let ok = true;
+    try { const db = await claude.use('db'); await db.doc(`${path}/${id}`).set(row); } catch { ok = false; btn.disabled = false; }
+    document.querySelectorAll('#ko-unsaved').forEach((p) => { p.hidden = ok; });
+  }
+  const sinId = (t) => { const {id, ...resto} = t; return resto; };
+
+  dash.draw('kpis', (node) => {
+    const m = dash.data('metricas'), c = dash.data('contenidos');
+    if (m.status === 'loading' || c.status === 'loading') return;
+    const rows = m.status === 'ok' ? [...m.data].sort((a, b) => String(a.fecha || a.id).localeCompare(String(b.fecha || b.id))) : [];
+    const last = rows.at(-1), first = rows.at(0);
+    const posts = c.status === 'ok' ? c.data : [];
+    const proxima = posts.filter((p) => ['aprobado', 'pendiente_aprobacion'].includes(p.estado) && String(p.fecha) >= hoy()).sort((a, b) => String(a.fecha + a.hora).localeCompare(String(b.fecha + b.hora))).at(0);
+    const kpi = (label, val, sub, src, field, id) => { const k = el('div', 'ko-kpi'); const v = el('b', '', val); if (src && id) mark(v, src, field, id); k.append(el('span', 'ko-meta', label), v, el('span', 'ko-meta', sub)); return k; };
+    node.replaceChildren(
+      kpi('Seguidores Instagram', last ? fmt(last.seguidores_ig) : '—', first && last && first !== last ? `Desde ${fecha(first.fecha)}: ${fmt(first.seguidores_ig)}` : (last ? `Medido el ${fecha(last.fecha)}` : 'Sin medir'), 'metricas', 'seguidores_ig', last && last.id),
+      kpi('Seguidores Facebook', last ? fmt(last.seguidores_fb) : '—', last ? `Medido el ${fecha(last.fecha)}` : 'Sin medir', 'metricas', 'seguidores_fb', last && last.id),
+      kpi('Publicaciones hechas', String(posts.filter((p) => p.estado === 'publicado').length), `${posts.length} en el calendario`),
+      kpi('Próxima publicación', proxima ? `${fecha(proxima.fecha)} ${proxima.hora || ''}` : '—', proxima ? proxima.titulo : 'Nada programado')
+    );
+  });
+
+  // ---------- the isometric office ----------
+  const VW = 900, VH = 520, S = 36, CX = 450, CY = 150;
+  const iso = (x, y, z = 0) => [CX + (x - y) * S * 0.866, CY + (x + y) * S * 0.5 - z * S];
+  const pts = (arr) => arr.map((p) => iso(...p).map((n) => n.toFixed(1)).join(',')).join(' ');
+  const poly = (arr, fill, extra = '') => `<polygon points="${pts(arr)}" fill="${fill}" ${extra}/>`;
+  function box(x, y, z, w, d, h, top, left, right, cls = '') {
+    return `<g class="${cls}">` + poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], left) + poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], right) + poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], top) + '</g>';
+  }
+  function agente(dp, ocupado, espera) {
+    const [ax, ay] = iso(dp.x + 1.1, dp.y - 0.15, 0);
+    const lamp = ocupado ? '#2bd46b' : espera ? '#ffb224' : '#b8c0cc';
+    return `<g class="${ocupado ? 'ko-busy' : ''}">${box(dp.x + 0.75, dp.y - 0.75, 0, 0.7, 0.55, 1.45, '#3a3f4a', '#2b2f38', '#23262e')}
+      <rect x="${ax - 15}" y="${ay - 78}" width="30" height="40" rx="11" fill="${dp.ropa}"/><circle cx="${ax}" cy="${ay - 90}" r="12" fill="#f1c7a3"/>
+      <path d="M${ax - 12} ${ay - 92} q12 -16 24 0 q-2 -12 -12 -13 q-10 1 -12 13z" fill="#3b2a20"/>
+      <circle cx="${ax - 4}" cy="${ay - 89}" r="1.6" fill="#2a2a2a"/><circle cx="${ax + 4}" cy="${ay - 89}" r="1.6" fill="#2a2a2a"/>
+      <path d="M${ax - 3.5} ${ay - 84} q3.5 3 7 0" stroke="#8a4b3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <rect class="ko-arm" x="${ax - 21}" y="${ay - 60}" width="9" height="18" rx="4.5" fill="${dp.ropa}"/><rect class="ko-arm2" x="${ax + 12}" y="${ay - 60}" width="9" height="18" rx="4.5" fill="${dp.ropa}"/>
+      <circle class="${ocupado ? 'ko-lamp-on' : ''}" cx="${ax}" cy="${ay - 112}" r="5" fill="${lamp}" stroke="#fff" stroke-width="2"/></g>`;
+  }
+  function mesa(dp, ocupado) {
+    const x = dp.x, y = dp.y;
+    let s = box(x, y, 0, 2.3, 1.15, 0.95, '#d8b48a', '#b88c5f', '#a27748');
+    s += box(x + 0.25, y + 0.2, 0.95, 0.95, 0.65, 0.06, '#2c313b', '#1e2229', '#1a1d23');
+    const [lx, ly] = iso(x + 0.25, y + 0.2, 1.01), [rx, ry] = iso(x + 1.2, y + 0.2, 1.01);
+    s += `<polygon class="ko-screen" points="${lx},${ly} ${rx},${ry} ${rx},${ry - 30} ${lx},${ly - 30}" fill="${dp.color}" opacity="${ocupado ? 1 : .55}" stroke="#1e2229" stroke-width="3"/>`;
+    s += box(x + 1.55, y + 0.35, 0.95, 0.35, 0.35, 0.32, '#ffffff', '#e6e6e6', '#d4d4d4') + box(x + 1.6, y + 0.4, 1.27, 0.25, 0.25, 0.06, '#6b3f22', '#5a331b', '#4b2a16');
+    return s;
+  }
+  dash.draw('oficina', (node) => {
+    const d = dash.data('tareas');
+    const rows = d.status === 'ok' ? d.data : [];
+    const porDept = (id) => rows.filter((t) => t.dept === id);
+    const notas = rows.filter((t) => t.estado === 'aprobacion').length;
+    let svg = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Oficina de Kairo Labs con cuatro empleados digitales en sus mesas">`;
+    svg += poly([[0, 0, 0], [10, 0, 0], [10, 8, 0], [0, 8, 0]], '#e8d2b0');
+    for (let i = 1; i < 10; i++) svg += `<polyline points="${pts([[i, 0, 0], [i, 8, 0]])}" stroke="#d8bf98" stroke-width="1.5" fill="none"/>`;
+    svg += poly([[0, 0, 0], [0, 8, 0], [0, 8, 3.6], [0, 0, 3.6]], '#f4ede2') + poly([[0, 0, 0], [10, 0, 0], [10, 0, 3.6], [0, 0, 3.6]], '#fbf6ee');
+    svg += poly([[0, 0, 0], [0, 8, 0], [0, 8, 0.25], [0, 0, 0.25]], '#d9cbb5') + poly([[0, 0, 0], [10, 0, 0], [10, 0, 0.25], [0, 0, 0.25]], '#e4d7c2');
+    svg += poly([[4, 0.01, 1.5], [8.6, 0.01, 1.5], [8.6, 0.01, 3.2], [4, 0.01, 3.2]], '#9fd0f0', 'stroke="#ffffff" stroke-width="5"') + `<polyline points="${pts([[6.3, 0.01, 1.5], [6.3, 0.01, 3.2]])}" stroke="#fff" stroke-width="4"/>`;
+    svg += poly([[0.01, 1.2, 1.2], [0.01, 4.6, 1.2], [0.01, 4.6, 3.1], [0.01, 1.2, 3.1]], '#c79a63', 'stroke="#8a5a2b" stroke-width="6"');
+    const notaCols = ['#fff3a6', '#ffd6e0', '#cfeefe'];
+    for (let i = 0; i < Math.min(notas, 6); i++) { const ny = 1.5 + (i % 3), nz = 2.55 - Math.floor(i / 3) * 0.8; svg += poly([[0.02, ny, nz], [0.02, ny + 0.7, nz], [0.02, ny + 0.7, nz - 0.55], [0.02, ny, nz - 0.55]], notaCols[i % 3]); }
+    svg += poly([[0.01, 5.6, 0], [0.01, 6.9, 0], [0.01, 6.9, 2.4], [0.01, 5.6, 2.4]], '#a7794c') + box(8.9, 0.3, 0, 0.7, 0.7, 0.6, '#c06a3c', '#a65a31', '#8f4c28');
+    const [px, py] = iso(9.25, 0.65, 0.6);
+    for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * 0.42, ex = px + Math.cos(a) * 18, ey = py - 22 + Math.sin(a) * 18; svg += `<ellipse cx="${ex}" cy="${ey}" rx="9" ry="24" transform="rotate(${(a + Math.PI / 2) * 57.3} ${ex} ${ey})" fill="${i % 2 ? '#2f8a4f' : '#3aa35f'}"/>`; }
+    for (const dp of [...DEPTS].sort((a, b) => (a.x + a.y) - (b.x + b.y))) { const t = porDept(dp.id); svg += agente(dp, t.some((r) => r.estado === 'en_curso'), t.some((r) => r.estado === 'aprobacion')) + mesa(dp, t.some((r) => r.estado === 'en_curso')); }
+    svg += '</svg>';
+    node.innerHTML = svg;
+    const pct = (x, y) => [(x / VW * 100).toFixed(2) + '%', (y / VH * 100).toFixed(2) + '%'];
+    const [nx, ny] = pct(...iso(0, 2.9, 3.35));
+    const cnt = el('div', 'ko-note-count', String(notas)); cnt.style.left = nx; cnt.style.top = ny; cnt.title = 'Notas esperando tu aprobación'; node.append(cnt);
+    for (const dp of DEPTS) {
+      const t = porDept(dp.id);
+      const actual = t.find((r) => r.estado === 'en_curso') || t.find((r) => r.estado === 'aprobacion') || [...t].sort(ord).find((r) => r.estado !== 'hecho') || [...t].sort(ord)[0];
+      const [hx, hy] = iso(dp.x + 1.1, dp.y - 0.15, 0);
+      const [bl, bt] = pct(hx, hy - 124);
+      if (actual) {
+        const b = el('div', 'ko-bub'); b.style.left = bl; b.style.top = bt;
+        const tt = mark(el('span', '', actual.titulo || ''), 'tareas', 'titulo', actual.id);
+        b.append(el('small', '', actual.estado === 'en_curso' ? 'Trabajando en' : actual.estado === 'aprobacion' ? 'Esperando tu aprobación' : actual.estado === 'hecho' ? 'Última tarea hecha' : 'Siguiente tarea'), tt); node.append(b);
+      }
+      const [tl, tp] = pct(...iso(dp.x + 1.15, dp.y + 1.15, 0));
+      const tag = el('button', 'ko-tag', dp.nombre); tag.type = 'button'; tag.style.left = tl; tag.style.top = `calc(${tp} + 6px)`; tag.setAttribute('aria-pressed', String(elegido === dp.id));
+      tag.addEventListener('click', () => { elegido = dp.id; dash.draw('oficina'); dash.draw('mesa'); document.getElementById('mesa')?.scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+      node.append(tag);
+    }
+  });
+
+  // ---------- content calendar ----------
+  const lunes = (s) => { const d = new Date(String(s).slice(0, 10) + 'T12:00:00'); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return d.toLocaleDateString('sv-SE'); };
+  dash.draw('calendario', (node) => {
+    const d = dash.data('contenidos');
+    if (d.status === 'loading') return;
+    if (d.status !== 'ok') { node.replaceChildren(el('p', 'ko-empty', d.status === 'error' ? 'No se ha podido cargar el calendario.' : '—')); return; }
+    const rows = [...d.data].sort((a, b) => String(a.fecha + (a.hora || '')).localeCompare(String(b.fecha + (b.hora || ''))));
+    if (!rows.length) { node.replaceChildren(el('p', 'ko-empty', 'Todavía no hay publicaciones planificadas.')); return; }
+    const semanas = new Map();
+    for (const p of rows) { const k = lunes(p.fecha); if (!semanas.has(k)) semanas.set(k, []); semanas.get(k).push(p); }
+    const out = [];
+    for (const [k, ps] of semanas) {
+      const w = el('div', 'ko-week');
+      w.append(el('h3', '', 'Semana del ' + new Date(k + 'T12:00:00').toLocaleDateString('es-ES', {day: 'numeric', month: 'long'})));
+      const ul = el('ul', 'ko-posts');
+      for (const p of ps) {
+        const li = el('li', 'ko-post'); li.dataset.f = p.formato;
+        const when = el('div', 'when'); const b = el('b', '', `${fecha(p.fecha)} · ${p.hora || ''}`); when.append(b, el('span', '', (p.redes || []).join(' + ')));
+        const chips = el('div', 'ko-chips');
+        chips.append(el('span', 'ko-chip', p.formato === 'video' ? 'Vídeo' : 'Carrusel'));
+        const est = mark(el('span', 'ko-chip', EST_POST[p.estado] || p.estado), 'contenidos', 'estado', p.id); est.dataset.e = p.estado; chips.append(est);
+        const url = safeUrl(p.enlace);
+        const tit = mark(url ? Object.assign(el('a', 'tit'), {href: url, target: '_blank', rel: 'noopener'}) : el('span', 'tit'), 'contenidos', 'titulo', p.id); tit.textContent = p.titulo || '';
+        li.append(when, chips, tit);
+        if (p.gancho) li.append(el('span', 'hook', '«' + p.gancho + '»'));
+        if (p.nota) li.append(el('span', 'ko-meta', p.nota));
+        const pub = safeUrl(p.permalink); if (pub) li.append(Object.assign(el('a', 'ko-meta', 'Ver publicación'), {href: pub, target: '_blank', rel: 'noopener'}));
+        if (p.estado === 'pendiente_aprobacion') {
+          const acts = el('div', 'ko-acts');
+          const ok = el('button', 'ko-btn ok', 'Aprobar'); ok.type = 'button'; ok.addEventListener('click', () => guardar('data/kairo/contenidos', p.id, {...sinId(p), estado: 'aprobado', aprobado_el: hoy()}, ok));
+          const no = el('button', 'ko-btn', 'Pedir cambios'); no.type = 'button'; no.addEventListener('click', () => guardar('data/kairo/contenidos', p.id, {...sinId(p), estado: 'cambios'}, no));
+          acts.append(ok, no); li.append(acts);
+        }
+        ul.append(li);
+      }
+      w.append(ul); out.push(w);
+    }
+    node.replaceChildren(...out);
+  });
+
+  dash.draw('notas', (node) => {
+    const d = dash.data('tareas');
+    if (d.status === 'loading') return;
+    if (d.status !== 'ok') { node.replaceChildren(el('li', 'ko-empty', d.status === 'error' ? 'No se han podido cargar las notas.' : '—')); return; }
+    const rows = d.data.filter((t) => t.estado === 'aprobacion').sort(ord);
+    if (!rows.length) { node.replaceChildren(el('li', 'ko-empty', 'El tablero está vacío. Todo aprobado.')); return; }
+    node.replaceChildren(...rows.map((t) => {
+      const li = el('li', 'ko-note');
+      const url = safeUrl(t.enlace);
+      const tit = mark(url ? Object.assign(el('a'), {href: url, target: '_blank', rel: 'noopener'}) : el('span'), 'tareas', 'titulo', t.id); tit.textContent = t.titulo || '';
+      li.append(el('span', 'ko-who', 'De: ' + nombreDept(t.dept)), tit);
+      if (t.nota) li.append(el('small', '', t.nota));
+      const b = el('button', 'ko-ok', 'Hecho'); b.type = 'button'; b.addEventListener('click', () => guardar('data/kairo/tareas', t.id, {...sinId(t), estado: 'hecho', fecha: hoy()}, b));
+      li.append(b); return li;
+    }));
+  });
+
+  dash.draw('mesa', (node) => {
+    const d = dash.data('tareas');
+    if (d.status === 'loading') return;
+    const dp = DEPTS.find((x) => x.id === elegido) || DEPTS[0];
+    const ul = el('ul', 'ko-list');
+    const peso = {en_curso: 0, aprobacion: 1, pendiente: 2, hecho: 3};
+    const rows = d.status === 'ok' ? d.data.filter((t) => t.dept === dp.id).sort((a, b) => (peso[a.estado] ?? 9) - (peso[b.estado] ?? 9) || ord(a, b)) : [];
+    if (!rows.length) ul.append(el('li', 'ko-empty', d.status === 'error' ? 'No se han podido cargar las tareas.' : 'Sin tareas todavía.'));
+    for (const t of rows) {
+      const li = el('li', 'ko-item'); const txt = el('div');
+      const url = safeUrl(t.enlace);
+      const tit = mark(url ? Object.assign(el('a'), {href: url, target: '_blank', rel: 'noopener'}) : el('span'), 'tareas', 'titulo', t.id); tit.textContent = t.titulo || '';
+      txt.append(tit); if (t.nota) txt.append(el('div', 'ko-meta', t.nota));
+      const c = el('span', 'ko-chip', ESTADOS[t.estado] || t.estado || ''); c.dataset.e = t.estado;
+      li.append(txt, c); ul.append(li);
+    }
+    node.replaceChildren(el('h2', '', 'Mesa de ' + dp.nombre), el('p', 'ko-sub', dp.rol), ul);
+  });
+
+  dash.draw('evol', (node) => {
+    const d = dash.data('metricas');
+    const rows = d.status === 'ok' ? [...d.data].sort((a, b) => String(a.fecha || a.id).localeCompare(String(b.fecha || b.id))) : [];
+    if (rows.length < 2) { node.replaceChildren(el('p', 'ko-empty', rows.length ? `Primera medida: ${fmt(rows[0].seguidores_ig)} seguidores en Instagram y ${fmt(rows[0].seguidores_fb)} en Facebook (${fecha(rows[0].fecha)}). La gráfica aparece con la segunda medida.` : 'Aún no hay medidas.')); node.style.minHeight = '0'; return; }
+    node.style.minHeight = '';
+    const W = node.clientWidth || 600, H = 220, m = {l: 44, r: 90, t: 16, b: 28};
+    const x = d3.scalePoint().domain(rows.map((r) => r.fecha)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(Number(r.seguidores_ig) || 0, Number(r.seguidores_fb) || 0)) || 1]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Seguidores de Viralix en Instagram y Facebook por día');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r))).call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    const step = Math.ceil(rows.length / Math.max(1, Math.floor(W / 90)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(rows.filter((_, i) => i % step === 0).map((r) => r.fecha)).tickFormat(fecha)).call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    const tip = el('div', 'ko-tip'); tip.hidden = true;
+    for (const [f, col, lab] of [['seguidores_ig', dash.colors[0], 'Instagram'], ['seguidores_fb', 'var(--cds-chart-muted)', 'Facebook']]) {
+      svg.append('path').datum(rows).attr('fill', 'none').attr('stroke-width', f === 'seguidores_ig' ? 2.5 : 1.5).style('stroke', col).attr('d', d3.line().x((r) => x(r.fecha)).y((r) => y(Number(r[f]) || 0)));
+      svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.fecha)).attr('cy', (r) => y(Number(r[f]) || 0)).attr('r', 3.5).style('fill', col)
+        .attr('data-source', 'metricas').attr('data-field', f).attr('data-where', (r) => 'id=' + encodeURIComponent(r.id))
+        .on('pointerenter', (ev, r) => { tip.textContent = `${lab}, ${fecha(r.fecha)}: ${fmt(r[f])}`; tip.hidden = false; tip.style.left = Math.min(x(r.fecha), W - 180) + 'px'; tip.style.top = Math.max(0, y(Number(r[f]) || 0) - 40) + 'px'; }).on('pointerleave', () => { tip.hidden = true; });
+      const last = rows.at(-1);
+      svg.append('text').attr('x', W - m.r + 8).attr('y', y(Number(last[f]) || 0) + 4).text(`${lab} ${fmt(last[f])}`).style('fill', f === 'seguidores_ig' ? 'var(--color-fg)' : 'var(--cds-text-secondary)');
+    }
+    node.replaceChildren(svg.node(), tip);
+  });
+
+  dash.draw('hist', (node) => {
+    const d = dash.data('historial');
+    if (d.status === 'loading') return;
+    const rows = d.status === 'ok' ? [...d.data].sort(ord) : [];
+    if (!rows.length) { node.replaceChildren(el('li', 'ko-empty', d.status === 'error' ? 'No se ha podido cargar el diario.' : 'Todavía no hay turnos.')); return; }
+    node.replaceChildren(...rows.map((h) => {
+      const li = el('li'); const t = el('div');
+      t.append(mark(el('span', '', h.resumen || ''), 'historial', 'resumen', h.id));
+      const url = safeUrl(h.enlace); if (url) { t.append(' '); t.append(Object.assign(el('a', '', 'Ver'), {href: url, target: '_blank', rel: 'noopener'})); }
+      li.append(el('span', 'ko-meta', fecha(h.fecha)), t); return li;
+    }));
+  });
+}
+</script>
+

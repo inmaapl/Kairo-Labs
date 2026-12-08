@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+:root{--brand:#7357d8;--b3:#bba8f7;--spark:#c6f36b;--side:#17181d;--fg:#15121a}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--side);font-family:"Space Grotesk",sans-serif;color:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+.bg{position:absolute;inset:0}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 90px;opacity:0}
+.big{font-size:132px;font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.mid{font-size:96px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.sub{font-size:52px;font-weight:500;color:#d9d4e3;line-height:1.3;margin-top:50px}
+.hl{color:var(--spark)}
+.w{display:inline-block}
+.chip{position:relative;font-size:72px;font-weight:700;padding:34px 70px;border-radius:999px;background:#25212e;border:3px solid #3a3450;margin:22px 0}
+.chip .x{position:absolute;left:40px;right:40px;top:50%;height:10px;border-radius:6px;background:#ff5d73;transform-origin:left center}
+.clock{font-size:64px;font-weight:700;color:#ff8fa0;margin-top:40px}
+.step{display:flex;align-items:center;gap:44px;width:900px;background:#fff;color:var(--fg);border-radius:44px;padding:44px 52px;margin:22px 0;text-align:left}
+.step .n{flex:none;width:140px;height:140px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:72px;font-weight:700}
+.step.last .n{background:var(--spark);color:var(--fg)}
+.step b{display:block;font-size:62px;letter-spacing:-.02em}
+.step span{font-size:40px;color:#686273}
+.bar{width:900px;height:26px;border-radius:20px;background:#2b2635;margin-top:50px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9a80ff,var(--spark));width:0}
+.logo{width:260px;height:260px}
+.word{font-size:120px;font-weight:700;letter-spacing:-.04em;margin-top:40px}
+.word .d{color:var(--b3)}
+.handle{font-size:76px;font-weight:700;color:var(--spark);margin-top:30px}
+.pill{margin-top:70px;background:var(--spark);color:var(--fg);border-radius:999px;padding:34px 60px;font-size:50px;font-weight:700;white-space:nowrap}
+.top{position:absolute;top:120px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;font-size:44px;font-weight:700}
+.top svg{width:70px;height:70px}
+.dot{position:absolute;border-radius:50%;background:var(--spark)}
+</style></head><body>
+<div id="st">
+  <div class="bg" id="bg"></div>
+  <div class="dot" id="d1" style="width:70px;height:70px"></div>
+  <div class="dot" id="d2" style="width:34px;height:34px;background:#9a80ff"></div>
+  <div class="top" id="top"><span class="lg"></span><span>viralix<span style="color:var(--b3)">.</span></span></div>
+
+  <div class="sc" id="s1">
+    <div class="big"><span class="w">¿Y</span> <span class="w">si</span> <span class="w">no</span> <span class="w">tuvieras</span> <span class="w">que</span> <span class="w hl">grabarte</span> <span class="w hl">nunca</span> <span class="w hl">más?</span></div>
+  </div>
+
+  <div class="sc" id="s2">
+    <div class="mid" style="margin-bottom:60px">Publicar un vídeo hoy es…</div>
+    <div class="chip" id="c1">Grabarte<i class="x"></i></div>
+    <div class="chip" id="c2">Repetir tomas<i class="x"></i></div>
+    <div class="chip" id="c3">Editar<i class="x"></i></div>
+    <div class="clock" id="clk">⏱ horas que no tienes</div>
+  </div>
+
+  <div class="sc" id="s3">
+    <div class="sub" style="margin:0 0 40px;font-size:60px">Con Viralix:</div>
+    <div class="big" id="t3a">Graba una vez.</div>
+    <div class="big hl" id="t3b">Sin editar.</div>
+  </div>
+
+  <div class="sc" id="s4">
+    <div class="mid" style="margin-bottom:50px">Así de <span class="hl">fácil</span></div>
+    <div class="step" id="p1"><div class="n">1</div><div><b>Tu idea</b><span>Escribe de qué quieres hablar</span></div></div>
+    <div class="step" id="p2"><div class="n">2</div><div><b>Tu cara y tu voz</b><span>Una sola vez</span></div></div>
+    <div class="step last" id="p3"><div class="n">3</div><div><b>Tu vídeo</b><span>Listo para publicar</span></div></div>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+
+  <div class="sc" id="s5">
+    <div class="lg logo" id="lg5"></div>
+    <div class="word">viralix<span class="d">.</span></div>
+    <div class="sub" style="margin-top:30px">Crea contenido <span class="hl">sin grabarte</span></div>
+    <div class="handle" id="h5">Síguenos @viralixapp</div>
+    <div class="pill" id="pl5">Comenta 👋 si quieres probarlo</div>
+  </div>
+</div>
+<template id="logo"><svg viewBox="0 0 64 64" width="100%" height="100%"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a80ff"/><stop offset="1" stop-color="#5233c9"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M17 20 L32 45 L47 20" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="13" r="4.2" fill="#c6f36b"/></svg></template>
+<script>
+document.querySelectorAll('.lg').forEach(n=>n.append(document.getElementById('logo').content.cloneNode(true)));
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// escenas: [inicio, fin]
+const S={s1:[0,3.2],s2:[3.2,7.4],s3:[7.4,10.6],s4:[10.6,15.4],s5:[15.4,20]};
+const DUR=20;
+function vis(id,t){const [a,b]=S[id];const i=p(t,a,a+.35),o=b>=DUR?1:1-p(t,b-.3,b);const v=Math.min(i,o);const e=$(id);e.style.opacity=v;e.style.transform=`translateY(${(1-eo(i))*60-(1-o)*60}px) scale(${.96+.04*eo(i)})`;return t-a;}
+function render(t){
+  // fondo
+  const g=[[0,'#17181d','#241c3d'],[7.4,'#5233c9','#9a80ff'],[10.6,'#17181d','#241c3d']];
+  let bgc=t>=7.4&&t<10.6?'linear-gradient(160deg,#9a80ff 0%,#5233c9 100%)':`radial-gradient(circle at ${50+20*Math.sin(t*.6)}% ${40+15*Math.cos(t*.5)}%,#2e2450 0%,#17181d 60%)`;
+  $('bg').style.background=bgc;
+  $('d1').style.left=(820+60*Math.sin(t*1.3))+'px';$('d1').style.top=(300+80*Math.cos(t*1.1))+'px';
+  $('d2').style.left=(160+50*Math.cos(t*1.7))+'px';$('d2').style.top=(1550+60*Math.sin(t*1.2))+'px';
+  $('top').style.opacity=t<15.4?1:1-p(t,15.4,15.8);
+  for(const k in S) $(k).style.opacity=0;
+  if(t<S.s1[1]+.01){const l=vis('s1',t);document.querySelectorAll('#s1 .w').forEach((w,i)=>{const q=eb(p(l,.1+i*.16,.45+i*.16));w.style.opacity=cl(q*1.5);w.style.transform=`translateY(${(1-q)*80}px)`;});}
+  if(t>=S.s2[0]&&t<S.s2[1]+.01){const l=vis('s2',t);['c1','c2','c3'].forEach((c,i)=>{const q=eb(p(l,.3+i*.35,.75+i*.35));$(c).style.opacity=cl(q);$(c).style.transform=`scale(${.6+.4*q})`;const x=eo(p(l,1.7+i*.3,2.0+i*.3));$(c).querySelector('.x').style.transform=`translateY(-50%) scaleX(${x})`;$(c).style.color=x>.5?'#8e879a':'#fff';});const c=eo(p(l,2.8,3.2));$('clk').style.opacity=c;$('clk').style.transform=`scale(${.8+.2*c})`;}
+  if(t>=S.s3[0]&&t<S.s3[1]+.01){const l=vis('s3',t);const a=eb(p(l,.2,.7)),b=eb(p(l,.9,1.4));$('t3a').style.transform=`scale(${.5+.5*a})`;$('t3a').style.opacity=cl(a);$('t3b').style.transform=`scale(${.5+.5*b}) rotate(${(1-b)*-6}deg)`;$('t3b').style.opacity=cl(b);}
+  if(t>=S.s4[0]&&t<S.s4[1]+.01){const l=vis('s4',t);['p1','p2','p3'].forEach((c,i)=>{const q=eo(p(l,.4+i*.9,.9+i*.9));$(c).style.opacity=q;$(c).style.transform=`translateX(${(1-q)*(i%2?-200:200)}px)`;});$('pb').style.width=(100*eo(p(l,.4,3.8)))+'%';}
+  if(t>=S.s5[0]){const l=vis('s5',t);const a=eb(p(l,.1,.7));$('lg5').style.transform=`scale(${a}) rotate(${(1-a)*-20}deg)`;const h=eo(p(l,1.0,1.4));$('h5').style.opacity=h;$('h5').style.transform=`translateY(${(1-h)*40}px)`;const q=eb(p(l,1.6,2.1));$('pl5').style.opacity=cl(q);$('pl5').style.transform=`scale(${(.7+.3*q)*(1+.03*Math.sin(l*5)*(l>2.2))})`;}
+}
+window.render=render;window.DUR=DUR;render(0);
+</script>
+</body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+:root{--brand:#7357d8;--brand300:#bba8f7;--brand100:#efeafe;--hot:#6a4fd6;--spark:#c6f36b;--side:#17181d;--fg:#15121a;--ink400:#686273;--bg:#f6f6f8}
+*{box-sizing:border-box;margin:0}
+body{background:#888;font-family:"Space Grotesk",system-ui,sans-serif}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:110px 96px;display:flex;flex-direction:column}
+.dark{background:var(--side);color:#fff}
+.light{background:var(--bg);color:var(--fg)}
+.grad{background:linear-gradient(135deg,#9a80ff 0%,#5233c9 100%);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.brand{display:flex;align-items:center;gap:16px}
+.brand svg{width:64px;height:64px}
+.brand b .dot{color:var(--brand)}
+.dark .brand b .dot,.grad .brand b .dot{color:var(--brand300)}
+.pg{font-size:26px;font-weight:500;opacity:.6}
+h1{font-weight:700;letter-spacing:-.03em;line-height:1.02;font-size:118px}
+h2{font-weight:700;letter-spacing:-.03em;line-height:1.05;font-size:92px}
+.hl{color:var(--spark)}
+.light .hl{color:var(--brand)}
+p.big{font-size:44px;line-height:1.3;font-weight:400;max-width:860px}
+.dark p.big{color:#d9d4e3}
+.light p.big{color:#45404e}
+.grad p.big{color:#efeafe}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px}
+.swipe{display:flex;justify-content:flex-end;align-items:center;gap:16px;font-size:30px;font-weight:500}
+.swipe i{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--spark);color:var(--fg);font-style:normal;font-size:38px;font-weight:700}
+.light .swipe i{background:var(--brand);color:#fff}
+.spark{position:absolute;border-radius:50%;background:var(--spark)}
+.steps{display:grid;gap:34px}
+.step{display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:center;background:#fff;border:2px solid #e2dee9;border-radius:32px;padding:34px 40px}
+.step .n{width:120px;height:120px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:60px;font-weight:700}
+.step:last-child .n{background:var(--spark);color:var(--fg)}
+.step b{display:block;font-size:50px;letter-spacing:-.02em}
+.step span{font-size:34px;color:var(--ink400)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.who div{border:2px solid #322d48;background:#1f1b24;border-radius:999px;padding:34px 20px;text-align:center;font-size:44px;font-weight:700}
+.who div:nth-child(2){background:var(--brand);border-color:var(--brand)}
+.photo{width:360px;height:360px;border-radius:50%;border:8px solid var(--brand);background:#ece9f2 center/cover no-repeat;display:grid;place-items:center;color:#8e879a;font-size:30px;text-align:center;font-weight:500}
+.tag{display:inline-block;align-self:flex-start;background:var(--brand100);color:#4b34a0;border-radius:999px;padding:12px 28px;font-size:32px;font-weight:700}
+.dark .tag{background:#322d48;color:var(--brand300)}
+.handle{font-size:56px;font-weight:700;color:var(--spark)}
+.pill{display:inline-block;align-self:flex-start;background:var(--spark);color:var(--fg);border-radius:999px;padding:24px 44px;font-size:42px;font-weight:700}
+</style></head><body>
+<template id="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a80ff"/><stop offset="1" stop-color="#5233c9"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><path d="M17 20 L32 45 L47 20" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="13" r="4.2" fill="#c6f36b"/></svg></template>
+
+<section class="s dark" id="s1">
+  <div class="top"><div class="brand"><span class="logo"></span><b>viralix<span class="dot">.</span></b></div><span class="pg">1/7</span></div>
+  <div class="mid">
+    <h1>Hola,<br>somos <span class="hl">Viralix</span></h1>
+    <p class="big">Vídeos con tu cara y tu voz.<br>Sin grabarte cada vez.</p>
+  </div>
+  <div class="swipe">Desliza <i>→</i></div>
+  <div class="spark" style="width:56px;height:56px;right:150px;top:420px"></div>
+</section>
+
+<section class="s light" id="s2">
+  <div class="top"><div class="brand"><span class="logo"></span><b>viralix<span class="dot">.</span></b></div><span class="pg">2/7</span></div>
+  <div class="mid">
+    <h2>Sabes que el vídeo <span class="hl">funciona</span>…</h2>
+    <p class="big">Pero grabarte, repetir tomas y editar te quita horas que no tienes.</p>
+    <p class="big">Es normal. Le pasa a casi todo el mundo.</p>
+  </div>
+  <div class="swipe">Desliza <i>→</i></div>
+</section>
+
+<section class="s grad" id="s3">
+  <div class="top"><div class="brand"><span class="logo"></span><b>viralix<span class="dot">.</span></b></div><span class="pg">3/7</span></div>
+  <div class="mid">
+    <h1>Graba una vez.<br><span class="hl">Sin editar.</span></h1>
+    <p class="big">Con una foto y un minuto de tu voz, Viralix crea tus vídeos con tu cara, tu voz y tu marca.</p>
+  </div>
+  <div class="swipe">Desliza <i>→</i></div>
+</section>
+
+<section class="s light" id="s4">
+  <div class="top"><div class="brand"><span class="logo"></span><b>viralix<span class="dot">.</span></b></div><span class="pg">4/7</span></div>
+  <div class="mid">
+    <h2>Así de <span class="hl">fácil</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>Tu idea</b><span>Escribe de qué quieres hablar</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>Tu identidad digital</b><span>Tu cara y tu voz, una sola vez</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>Generar</b><span>Tu vídeo, listo para publicar</span></div></div>
+    </div>
+  </div>
+  <div class="swipe">Desliza <i>→</i></div>
+</section>
+
+<section class="s dark" id="s5">
+  <div class="top"><div class="brand"><span class="logo"></span><b>viralix<span class="dot">.</span></b></div><span class="pg">5/7</span></div>
+  <div class="mid">
+    <h2>¿Para <span class="hl">quién</span> es?</h2>
+    <div class="who"><div>Negocios</div><div>Marcas personales</div><div>Profesionales</div><div>Agencias</div></div>
+    <p class="big">De cualquier sector y en cualquier país.</p>
+  </div>
+  <div class="swipe">Desliza <i>→</i></div>
+</section>
+
+<section class="s light" id="s6">
+  <div class="top"><div class="brand"><span class="logo"></span><b>viralix<span class="dot">.</span></b></div><span class="pg">6/7</span></div>
+  <div class="mid">
+    <div class="photo" id="foto">Tu foto aquí</div>
+    <span class="tag">Fundadora</span>
+    <h2>Soy <span class="hl">Inma</span></h2>
+    <p class="big">Creé Viralix porque necesitaba publicar vídeos y no tenía tiempo de grabarme y editar. Si te pasa lo mismo, esto es para ti.</p>
+  </div>
+  <div class="swipe">Desliza <i>→</i></div>
+</section>
+
+<section class="s dark" id="s7">
+  <div class="top"><div class="brand"><span class="logo"></span><b>viralix<span class="dot">.</span></b></div><span class="pg">7/7</span></div>
+  <div class="mid">
+    <h2>Síguenos para crear contenido <span class="hl">sin grabarte</span></h2>
+    <span class="handle">@viralixapp</span>
+    <span class="pill">Comenta 👋 si acabas de llegar</span>
+  </div>
+  <div class="spark" style="width:56px;height:56px;right:150px;top:330px"></div>
+</section>
+<script>
+document.querySelectorAll('.logo').forEach(n=>n.append(document.getElementById('logo').content.cloneNode(true)));
+const f=new URLSearchParams(location.search).get('foto');if(f){const p=document.getElementById('foto');p.style.backgroundImage=`url(${f})`;p.textContent='';}
+</script>
+</body></html>

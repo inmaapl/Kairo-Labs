@@ -1,0 +1,247 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Marca Kairo Labs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, warm   IDEA a printed brand book: the mark big on its own night page, then specimen pages
+   PICTURE the logo at poster size on Noche, spark glowing   COLOUR Noche ground, Crema paper, Chispa amber accent
+   TYPE Space Grotesk 700 display + Inter text   LAYOUT full-bleed night hero with the mark; then specimen bands; phone stacks */
+:root{color-scheme:light dark;--noche:#1B2A4A;--chispa:#F5A524;--crema:#FBF7F0;--niebla:#E6EAF2;--pizarra:#5B6478;
+--bg:light-dark(#FBF7F0,#111A2E);--ink:light-dark(#1B2A4A,#F3F0EA);--muted:light-dark(#5B6478,#AEB6C6);--card:light-dark(#FFFFFF,#1B2A4A);--line:light-dark(#E2DDD3,#2C3B5E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:18px;font-weight:500}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:17px;color:var(--muted);max-width:62ch;margin-bottom:28px}
+.hero{background:var(--noche);color:#F3F0EA;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,88px));padding-bottom:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero-mark svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:700}
+.hero p{color:#C9D1E0;font-size:18px;margin-top:16px;max-width:36ch}
+.hero .claim{color:var(--chispa);font-family:"Space Grotesk";font-weight:500;font-size:20px;margin-top:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.tile{border-radius:14px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.tile .show{aspect-ratio:4/3;display:grid;place-items:center;padding:24px}
+.tile .show svg{width:100%;max-width:230px;height:auto}
+.tile .cap{padding:12px 16px;border-top:1px solid var(--line)}
+.tile .cap b{display:block;font-weight:600}
+.tile .cap span{color:var(--muted);font-size:14px}
+.on-crema{background:#FBF7F0}.on-noche{background:#1B2A4A}.on-chispa{background:#F5A524}.on-blanco{background:#fff}
+.avatars{display:flex;gap:20px;align-items:end;flex-wrap:wrap}
+.avatars figure{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.avatars svg{display:block;margin:0 auto 6px}
+.swatches{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw .chip{height:110px;display:flex;align-items:flex-end;padding:12px;font-family:"Space Grotesk";font-weight:700;font-size:20px}
+.sw .info{padding:12px 14px;font-size:14px}
+.sw .info code{font:500 14px/1.4 ui-monospace,Menlo,monospace}
+.sw .info p{color:var(--muted);margin-top:4px}
+.ratio{display:flex;height:22px;border-radius:999px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+.ratio span{display:block}
+.type{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.spec .big{font-size:clamp(44px,6vw,72px);line-height:1;margin:10px 0 14px}
+.spec .g{font-family:"Space Grotesk";font-weight:700}
+.spec .i{font-family:Inter;font-weight:500}
+.spec p{color:var(--muted);font-size:14px}
+.scale{margin-top:16px;display:grid;gap:8px}
+.scale div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}
+.scale small{color:var(--muted);white-space:nowrap}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box ul{margin:10px 0 0;padding-left:18px}
+.box li{margin:6px 0}
+.say{display:grid;gap:10px;margin-top:12px}
+.say div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;font-size:15px}
+.say b{font-weight:600}
+.yes{color:#1f7a3d}.no{color:#b42318}
+:root[data-theme=dark] .yes{color:#6fd391}:root[data-theme=dark] .no{color:#ff8a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .yes{color:#6fd391}:root:not([data-theme=light]) .no{color:#ff8a7a}}
+.tree{display:grid;gap:14px;justify-items:center}
+.tree .parent{background:var(--noche);color:#F3F0EA;border-radius:14px;padding:16px 22px;display:flex;align-items:center;gap:12px}
+.tree .parent svg{width:150px;height:auto}
+.tree .kids{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;position:relative;padding-top:18px}
+.tree .kids::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;border-top:2px solid var(--line)}
+.kid{border-radius:12px;padding:14px;border:1px solid var(--line);background:var(--card);position:relative;text-align:center}
+.kid::before{content:"";position:absolute;top:-18px;left:50%;height:18px;border-left:2px solid var(--line)}
+.kid b{font-family:"Space Grotesk";font-size:18px;display:block}
+.kid span{font-size:13px;color:var(--muted)}
+.kid.vx{background:#1F1B24;color:#fff;border-color:#1F1B24}
+.kid.vx span{color:#cdc7d6}
+.kid.soon{border-style:dashed}
+.vxcard{background:#1F1B24;color:#fff;border-radius:14px;padding:22px;display:grid;gap:14px}
+.vxcard h3{font-family:"Space Grotesk";font-size:30px;font-weight:700}
+.vxrow{display:flex;gap:8px;flex-wrap:wrap}
+.vxrow span{border-radius:10px;padding:10px 12px;font:500 13px/1.3 ui-monospace,Menlo,monospace;min-width:120px}
+.firma{font-size:13px;color:#cdc7d6;display:flex;align-items:center;gap:8px}
+.firma svg{width:84px;height:auto}
+.dont{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.dont .tile .show{aspect-ratio:16/10}
+.dont .cap b{color:#b42318}
+:root[data-theme=dark] .dont .cap b{color:#ff8a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dont .cap b{color:#ff8a7a}}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:820px){.hero .wrap,.type,.two{grid-template-columns:minmax(0,1fr)}.tree .kids{grid-template-columns:repeat(2,minmax(0,1fr))}.tree .kids::before,.kid::before{display:none}}
+</style>
+
+<section class="hero band">
+  <div class="wrap">
+    <div class="hero-mark" id="heroMark"></div>
+    <div>
+      <h1>Marca Kairo Labs</h1>
+      <p>Kairós es la palabra griega para el momento oportuno. La chispa del logo es ese instante: cuando la tecnología llega justo a tiempo para un negocio.</p>
+      <p class="claim">Tu negocio, con menos tareas y más clientes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="logo">
+  <div class="wrap">
+    <h2>El logo y sus versiones</h2>
+    <p class="lead">Una K geométrica de la que salta una chispa. Usa la versión que mejor contraste con el fondo; la chispa siempre va en ámbar, salvo en la versión de una sola tinta.</p>
+    <div class="grid" id="versions"></div>
+    <h3 style="margin-top:36px">Foto de perfil y tamaños mínimos</h3>
+    <p class="lead" style="margin-top:8px">En redes y como icono se usa solo el símbolo. Por debajo de 24 px, quita la palabra y deja la K.</p>
+    <div class="avatars" id="avatars"></div>
+  </div>
+</section>
+
+<section class="band" id="colores" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Colores</h2>
+    <p class="lead">Noche manda, Crema da aire y Chispa marca lo importante, nunca más de un detalle por pieza. La barra muestra la proporción aproximada.</p>
+    <div class="swatches" id="swatches"></div>
+    <div class="ratio" aria-label="Proporción de uso: Noche 45 %, Crema 35 %, Niebla 10 %, Pizarra 5 %, Chispa 5 %">
+      <span style="flex:45;background:#1B2A4A"></span><span style="flex:35;background:#FBF7F0"></span><span style="flex:10;background:#E6EAF2"></span><span style="flex:5;background:#5B6478"></span><span style="flex:5;background:#F5A524"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tipografia">
+  <div class="wrap">
+    <h2>Tipografía</h2>
+    <p class="lead">Las dos son gratuitas en Google Fonts y en Canva. Space Grotesk es la misma que usa Viralix: es el hilo que une la familia.</p>
+    <div class="type">
+      <div class="spec"><p>Títulos y logo</p><div class="big g">Space Grotesk</div><p>Negrita (700) para titulares, media (500) para destacados. Interletrado ligeramente cerrado.</p>
+        <div class="scale"><div><span class="g" style="font-size:34px">Titular</span><small>40-56 px en redes</small></div><div><span class="g" style="font-size:22px;font-weight:500">Subtítulo</span><small>22-28 px</small></div></div></div>
+      <div class="spec"><p>Textos</p><div class="big i">Inter</div><p>Regular (400) para leer, seminegrita (600) para resaltar. Nunca por debajo de 14 px en pantalla.</p>
+        <div class="scale"><div><span class="i" style="font-size:18px">Texto de un carrusel o una web</span><small>16-20 px</small></div><div><span class="i" style="font-size:14px;color:var(--muted)">Notas y letra pequeña</span><small>14 px</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="voz" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Cómo hablamos</h2>
+    <div class="two">
+      <div class="box"><h3>Cercana y moderna</h3>
+        <ul><li>Tuteamos y hablamos como habla el cliente, no como un manual técnico.</li><li>Frases cortas. Un beneficio concreto antes que tres adjetivos.</li><li>Prometemos ahorro de tiempo medible, nunca «cero errores» ni resultados garantizados.</li><li>Decimos «nuestra tecnología», sin nombrar proveedores de IA.</li></ul></div>
+      <div class="box"><h3>Así sí, así no</h3>
+        <div class="say">
+          <div><b class="yes">Así sí</b><span>«Tu recepción contesta a las 23:00 sin que tú estés.»</span></div>
+          <div><b class="no">Así no</b><span>«Implementamos soluciones disruptivas basadas en LLM.»</span></div>
+          <div><b class="yes">Así sí</b><span>«Te ahorramos unas 5 horas a la semana. Lo medimos contigo.»</span></div>
+          <div><b class="no">Así no</b><span>«Automatización ilimitada y sin errores.»</span></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="familia">
+  <div class="wrap">
+    <h2>Kairo Labs y sus productos</h2>
+    <p class="lead">Kairo Labs es la marca madre, con colores propios. Cada producto tiene los suyos y firma «un producto de Kairo Labs». Comparten la tipografía.</p>
+    <div class="tree">
+      <div class="parent" id="treeParent"></div>
+      <div class="kids">
+        <div class="kid vx"><b>Viralix</b><span>Vídeos con tu cara y tu voz · activo</span></div>
+        <div class="kid soon"><b>Agente de llamadas</b><span>Próximamente</span></div>
+        <div class="kid soon"><b>App hostelería</b><span>Próximamente</span></div>
+        <div class="kid soon"><b>Puntos de fidelización</b><span>Próximamente</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="viralix" style="background:var(--card)">
+  <div class="wrap two">
+    <div>
+      <h2>Viralix mantiene su identidad</h2>
+      <p class="lead">Las cuentas de redes son de Viralix, así que los carruseles y vídeos usan estos colores, tomados de su web (viralix-beta.vercel.app). La firma de Kairo Labs va solo al final del carrusel o en la biografía.</p>
+    </div>
+    <div class="vxcard">
+      <h3 style="font-family:'Space Grotesk'">Viralix</h3>
+      <div class="vxrow">
+        <span style="background:#7357D8">Violeta #7357D8</span>
+        <span style="background:#C6F36B;color:#1F1B24">Lima #C6F36B</span>
+        <span style="background:#1F1B24;border:1px solid #45404E">Tinta #1F1B24</span>
+        <span style="background:#EFEAFE;color:#1F1B24">Lila claro #EFEAFE</span>
+      </div>
+      <div class="firma"><span>un producto de</span><span id="firmaMark"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="no">
+  <div class="wrap">
+    <h2>Lo que no se hace con el logo</h2>
+    <div class="dont" id="dont"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Propuesta v1 · 3 de diciembre de 2026. Colores de Viralix leídos de su web; la marca Kairo Labs está pendiente de las comprobaciones de registro (plan de lanzamiento, sección 1).</div></footer>
+
+<script>
+{
+  // The mark: stem, upper arm cut short, lower arm, and the spark that jumps from the upper arm.
+  const symbol = (ink, spark) => `<rect x="14" y="12" width="17" height="76" rx="2" fill="${ink}"/>
+    <path d="M31 52 L62 20 L84 20 L31 74 Z" fill="${ink}"/>
+    <path d="M45 58 L57 46 L86 88 L64 88 Z" fill="${ink}"/>
+    <circle cx="86" cy="11" r="8" fill="${spark}"/>
+    <path d="M75 6 l-4 -4 M93 20 l3 3 M96 8 l3 -1" stroke="${spark}" stroke-width="3" stroke-linecap="round"/>`;
+  const markSvg = (ink, spark, label = 'Símbolo de Kairo Labs') => `<svg viewBox="0 0 100 100" role="img" aria-label="${label}">${symbol(ink, spark)}</svg>`;
+  const lockup = (ink, spark, sub, label = 'Logo de Kairo Labs') => `<svg viewBox="0 0 356 100" role="img" aria-label="${label}">
+    <g>${symbol(ink, spark)}</g>
+    <text x="116" y="66" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="52" letter-spacing="-1.5" fill="${ink}">kairo</text>
+    <text x="246" y="66" font-family="Space Grotesk, sans-serif" font-weight="400" font-size="52" letter-spacing="-1.5" fill="${sub}">labs</text></svg>`;
+
+  document.getElementById('heroMark').innerHTML = lockup('#F3F0EA', '#F5A524', '#9FB0CF');
+  document.getElementById('treeParent').innerHTML = lockup('#F3F0EA', '#F5A524', '#9FB0CF');
+  document.getElementById('firmaMark').innerHTML = lockup('#FFFFFF', '#F5A524', '#CDC7D6');
+
+  const versions = [
+    ['on-crema', lockup('#1B2A4A', '#F5A524', '#5B6478'), 'Principal', 'Noche sobre Crema o blanco'],
+    ['on-noche', lockup('#F3F0EA', '#F5A524', '#9FB0CF'), 'Negativo', 'Crema sobre Noche, para fondos oscuros'],
+    ['on-chispa', lockup('#1B2A4A', '#1B2A4A', '#1B2A4A'), 'Una tinta', 'Todo en Noche, para fondos de color o sellos'],
+    ['on-blanco', markSvg('#1B2A4A', '#F5A524'), 'Símbolo', 'Icono de app, favicon y marca de agua']
+  ];
+  document.getElementById('versions').innerHTML = versions.map(([bg, svg, t, d]) => `<div class="tile"><div class="show ${bg}">${svg}</div><div class="cap"><b>${t}</b><span>${d}</span></div></div>`).join('');
+
+  const avatar = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="Foto de perfil de ${size} px"><circle cx="60" cy="60" r="60" fill="#1B2A4A"/><g transform="translate(22 24) scale(.76)">${symbol('#F3F0EA', '#F5A524')}</g></svg>`;
+  document.getElementById('avatars').innerHTML = [120, 64, 40, 24].map((s) => `<figure>${avatar(s)}${s} px</figure>`).join('');
+
+  const sw = [
+    ['Noche', '#1B2A4A', '#F3F0EA', 'Color principal: fondos, logo y titulares.'],
+    ['Chispa', '#F5A524', '#1B2A4A', 'Acento: la chispa, botones y un dato clave. Nunca como texto sobre Crema.'],
+    ['Crema', '#FBF7F0', '#1B2A4A', 'Fondo claro cálido: documentos, web y carruseles.'],
+    ['Niebla', '#E6EAF2', '#1B2A4A', 'Fondos secundarios, tarjetas y separadores.'],
+    ['Pizarra', '#5B6478', '#FFFFFF', 'Texto secundario y notas.']
+  ];
+  document.getElementById('swatches').innerHTML = sw.map(([n, hex, fg, use]) => `<div class="sw"><div class="chip" style="background:${hex};color:${fg}">${n}</div><div class="info"><code>${hex}</code><p>${use}</p></div></div>`).join('');
+
+  const bad = [
+    [`<svg viewBox="0 0 356 100" style="transform:scaleX(1.5) scaleY(.6)">${lockup('#1B2A4A', '#F5A524', '#5B6478').replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`, 'No deformarlo', 'Escala siempre proporcional.'],
+    [lockup('#7357D8', '#C6F36B', '#7357D8'), 'No usar colores de Viralix', 'Kairo Labs tiene los suyos.'],
+    [`<div style="background:repeating-linear-gradient(45deg,#F5A524 0 14px,#7357D8 14px 28px);padding:16px;border-radius:8px;width:100%">${lockup('#1B2A4A', '#F5A524', '#5B6478')}</div>`, 'No ponerlo sobre fondos cargados', 'Usa un fondo liso o la versión negativa.']
+  ];
+  document.getElementById('dont').innerHTML = bad.map(([svg, t, d]) => `<div class="tile"><div class="show on-crema">${svg}</div><div class="cap"><b>${t}</b><span>${d}</span></div></div>`).join('');
+}
+</script>
+
+</body></html>

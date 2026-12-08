@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#120e1a;font-family:"Space Grotesk",sans-serif;color:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+.sc{position:absolute;inset:0;display:none;overflow:hidden}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tshade{position:absolute;left:0;right:0;top:0;height:1000px;background:linear-gradient(rgba(14,11,20,.92) 0%,rgba(14,11,20,.75) 50%,rgba(14,11,20,0) 100%)}
+.bshade{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(rgba(14,11,20,0),rgba(14,11,20,.85))}
+.mg{background:radial-gradient(circle at 30% 20%,#3b2a6e 0%,#17121f 55%,#0e0b14 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+/* vix */
+.vixwrap{position:absolute;left:0;top:330px;width:1080px;height:1935px;transform-origin:540px 1050px}
+.vixwrap img{position:absolute;left:0;top:0;width:1080px}
+.scr{background:#282a46}
+.mp{position:absolute;left:490px;top:1104px;width:100px;height:52px;border-radius:50%;filter:blur(3px)}
+.mouth{position:absolute;left:502px;width:76px;background:#c7e3e4;box-shadow:0 0 14px rgba(170,240,235,.55)}
+.lid{position:absolute;width:94px;height:0;border-radius:0 0 50% 50%}
+.glow{position:absolute;left:562px;top:724px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(198,243,107,.8),rgba(198,243,107,0) 70%);transform:translate(-50%,-50%)}
+.vshade{position:absolute;left:0;top:0;width:1080px;height:900px;background:linear-gradient(#120e1a 0%,rgba(18,14,26,.85) 55%,rgba(18,14,26,0) 100%)}
+/* type */
+.hl{position:absolute;left:60px;right:60px;text-align:center;font-weight:700;letter-spacing:-.035em;line-height:.98;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.lime{color:#c6f36b}.red{color:#ff5c78}.lil{color:#bba8f7}
+.sticker{position:absolute;padding:22px 40px;border-radius:999px;font-weight:700;font-size:56px;white-space:nowrap}
+.panel{position:absolute;background:rgba(24,19,34,.88);border:3px solid #3e3358;border-radius:40px;padding:30px 44px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:58px;font-weight:700;padding:14px 0;gap:40px}
+.tg{width:170px;height:96px;border-radius:999px;background:#3a3150;position:relative}
+.tg i{position:absolute;top:9px;left:9px;width:78px;height:78px;border-radius:50%;background:#fff}
+.tile{position:absolute;width:300px;height:300px;border-radius:24px}
+#cap{position:absolute;left:50px;right:50px;top:1640px;text-align:center;font-size:76px;font-weight:700;line-height:1.05;letter-spacing:-.02em;z-index:50;text-shadow:0 5px 0 #120e1a,0 0 26px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.9)}
+#cap span{display:inline-block;margin:0 14px}
+#cap .on{color:#c6f36b}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+#brand{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:30px;font-weight:700;color:#bba8f7;z-index:55;letter-spacing:.04em;text-shadow:0 2px 8px #000}
+#brand b{color:#c6f36b}
+#bar{position:absolute;left:0;top:0;height:10px;background:#c6f36b;z-index:56}
+</style></head><body>
+<div id="st">
+ <div id="brand">CLON<b>IA</b></div><div id="bar"></div>
+
+ <!-- S1 stock shocked -->
+ <div class="sc" id="s1"><img class="full stk" data-shot="1"><div class="tshade"></div><div class="bshade"></div>
+  <div class="hl" id="s1t" style="top:300px;font-size:120px">INSTAGRAM<br><span class="lime">CAMBIA LAS<br>REGLAS</span></div></div>
+ <!-- S2 sin alcance -->
+ <div class="sc mg" id="s2"><div class="blob" style="width:600px;height:600px;background:#ff5c78;left:-150px;top:900px"></div>
+  <div class="hl" style="top:330px;font-size:84px">¿Usas IA?</div>
+  <div class="hl red" id="s2t" style="top:470px;font-size:170px">SIN<br>ALCANCE</div>
+  <svg style="position:absolute;left:140px;top:930px" width="800" height="420" viewBox="0 0 800 420"><polyline id="s2l" fill="none" stroke="#ff5c78" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" points=""/></svg></div>
+ <!-- S3 calendar -->
+ <div class="sc mg" id="s3"><div class="blob" style="width:700px;height:700px;background:#7357d8;left:300px;top:200px"></div>
+  <div class="hl" style="top:330px;font-size:80px">Desde el</div>
+  <div id="cal" style="position:absolute;left:290px;top:500px;width:500px;height:560px;border-radius:50px;background:#fff;color:#120e1a;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)">
+   <div style="background:#ff5c78;color:#fff;font-size:70px;font-weight:700;text-align:center;padding:24px">DIC</div>
+   <div style="font-size:300px;font-weight:700;text-align:center;line-height:1.3">2</div></div></div>
+ <!-- S4 vix + sticker -->
+ <div class="sc" id="s4"><div class="vixwrap"><img src="b.png"><div class="glow"></div><div class="mp scr"></div><div class="mouth"></div><div class="lid scr" style="left:412px;top:988px"></div><div class="lid scr" style="left:574px;top:988px"></div></div><div class="vshade"></div>
+  <div class="hl" style="top:280px;font-size:92px">Foto o vídeo<br><span class="lime">realista con IA</span></div>
+  <div class="sticker" id="s4s" style="left:300px;top:620px;background:#ff5c78;color:#fff">🏷️ SIN ETIQUETA</div></div>
+ <!-- S5 stock scroll -->
+ <div class="sc" id="s5"><img class="full stk" data-shot="2"><div class="tshade"></div><div class="bshade"></div>
+  <div class="panel" style="left:150px;right:150px;top:330px">
+   <div class="row" id="x1">Explorar <span class="red">✕</span></div><div class="row" id="x2">Reels <span class="red">✕</span></div><div class="row" id="x3">Recomendados <span class="red">✕</span></div></div></div>
+ <!-- S6 stock sigh -->
+ <div class="sc" id="s6"><img class="full stk" data-shot="3"><div class="tshade"></div><div class="bshade"></div>
+  <div class="hl" id="s6t" style="top:320px;font-size:110px">Solo lo ven<br><span class="lil">tus seguidores</span></div></div>
+ <!-- S7 profile grid -->
+ <div class="sc mg" id="s7"><div class="blob" style="width:700px;height:700px;background:#ff5c78;left:200px;top:500px;opacity:.35"></div>
+  <div class="hl" style="top:280px;font-size:96px">Si lo repites…</div>
+  <div id="grid" style="position:absolute;left:84px;top:480px;width:912px;height:912px"></div>
+  <div class="sticker" id="s7s" style="left:180px;top:1380px;background:#ff5c78;color:#fff;font-size:64px">⚠️ TODO TU PERFIL</div></div>
+ <!-- S8 vix solution -->
+ <div class="sc" id="s8"><div class="vixwrap"><img src="b.png"><div class="glow"></div><div class="mp scr"></div><div class="mouth"></div><div class="lid scr" style="left:412px;top:988px"></div><div class="lid scr" style="left:574px;top:988px"></div></div><div class="vshade"></div>
+  <div class="hl" id="s8t" style="top:330px;font-size:150px">¿LA<br><span class="lime">SOLUCIÓN?</span></div></div>
+ <!-- S9 stock toggle -->
+ <div class="sc" id="s9"><img class="full stk" data-shot="4"><div class="tshade"></div><div class="bshade"></div>
+  <div class="panel" style="left:110px;right:110px;top:330px"><div class="row">🏷️ Etiqueta de IA<div class="tg" id="tg"><i id="tgk"></i></div></div>
+   <div style="font-size:40px;color:#bba8f7;font-weight:700">Actívala al publicar</div></div></div>
+ <!-- S10 alcance ok -->
+ <div class="sc mg" id="s10"><div class="blob" style="width:700px;height:700px;background:#c6f36b;left:180px;top:700px;opacity:.3"></div>
+  <div class="hl" style="top:330px;font-size:90px">Etiquetado =</div>
+  <div class="hl lime" id="s10t" style="top:460px;font-size:140px">MISMO<br>ALCANCE</div>
+  <svg style="position:absolute;left:140px;top:860px" width="800" height="420" viewBox="0 0 800 420"><polyline id="s10l" fill="none" stroke="#c6f36b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" points=""/></svg>
+  <div class="hl lil" style="top:1330px;font-size:44px">*Según Meta</div></div>
+ <!-- S11 vix chips -->
+ <div class="sc" id="s11"><div class="vixwrap"><img src="b.png"><div class="glow"></div><div class="mp scr"></div><div class="mouth"></div><div class="lid scr" style="left:412px;top:988px"></div><div class="lid scr" style="left:574px;top:988px"></div></div><div class="vshade"></div>
+  <div class="hl" style="top:250px;font-size:96px">Ojo: <span class="lime">NO cuentan</span></div>
+  <div class="sticker" id="c1" style="left:90px;top:420px;background:#2a2340;border:3px solid #c6f36b">🎨 Dibujos</div>
+  <div class="sticker" id="c2" style="left:430px;top:560px;background:#2a2340;border:3px solid #c6f36b">✨ Estilo artístico</div>
+  <div class="sticker" id="c3" style="left:160px;top:700px;background:#2a2340;border:3px solid #c6f36b">🪄 Retoques</div></div>
+ <!-- S12 stock creator -->
+ <div class="sc" id="s12"><img class="full stk" data-shot="5"><div class="tshade"></div><div class="bshade"></div>
+  <div class="hl" style="top:300px;font-size:96px">Síguenos en<br><span class="lime">@clubclonia</span></div>
+  <div class="sticker" id="s12b" style="left:330px;top:560px;background:#c6f36b;color:#120e1a">+ Seguir</div></div>
+ <!-- S13 vix end -->
+ <div class="sc" id="s13"><div class="vixwrap"><img src="b.png"><div class="glow"></div><div class="mp scr"></div><div class="mouth"></div><div class="lid scr" style="left:412px;top:988px"></div><div class="lid scr" style="left:574px;top:988px"></div></div><div class="vshade"></div>
+  <div class="hl" style="top:280px;font-size:100px">Comenta</div>
+  <div class="sticker" id="s13b" style="left:330px;top:420px;background:#fff;color:#120e1a;font-size:110px;border-radius:60px 60px 60px 12px">💬 IA</div></div>
+
+ <div id="cap"></div><div id="flash"></div>
+</div>
+<script>
+const W=window.WORDS,R=window.RMS,FPS=30,ST=window.STOCK||{};
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3),eb=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const KEY=/^(IA|alcance|regla|realista|recomendarlo|seguidores|perfil|solución|etiqueta|Meta|cuentan|Síguenos|comenta)/i;
+const chunks=[];let cur=[];W.forEach((w,i)=>{cur.push(i);if(cur.length>=3||/[.,…?:]$/.test(w[0])){chunks.push(cur);cur=[]}});if(cur.length)chunks.push(cur);
+const S=[['s1',0,1.95],['s2',1.95,4.9],['s3',4.9,6.3],['s4',6.3,9.95],['s5',9.95,12.5],['s6',12.5,14.1],['s7',14.1,16.95],['s8',16.95,18.15],['s9',18.15,20.6],['s10',20.6,23.5],['s11',23.5,28.3],['s12',28.3,30.85],['s13',30.85,36]];
+// grid tiles
+const grid=$('grid');for(let i=0;i<9;i++){const d=document.createElement('div');d.className='tile';d.style.left=(i%3)*306+'px';d.style.top=Math.floor(i/3)*306+'px';d.style.background=['#7357d8','#9a80ff','#c6f36b','#5233c9','#bba8f7','#7357d8','#c6f36b','#9a80ff','#5233c9'][i];grid.appendChild(d)}
+function vix(sc,t,lt,zoom){const w=sc.querySelector('.vixwrap');w.style.transform=`scale(${zoom}) translateY(${Math.sin(t*2.1)*6}px) rotate(${Math.sin(t*1.3)*.6}deg)`;
+ const fi=Math.floor(t*FPS),r=(R[fi]||0)*.6+(R[fi-1]||0)*.25+(R[fi+1]||0)*.15,h=18+52*r,m=sc.querySelector('.mouth');m.style.height=h+'px';m.style.top=(1118-(r>.05?h*.25:0))+'px';m.style.borderRadius=r>.08?'18px 18px 40px 40px':'6px 6px 40px 40px';
+ const bp=t%3.3,b=bp<.16?Math.sin(bp/.16*Math.PI):0;sc.querySelectorAll('.lid').forEach(l=>l.style.height=b*104+'px');
+ const g=.75+.25*Math.sin(t*4),gl=sc.querySelector('.glow');gl.style.opacity=g;gl.style.transform=`translate(-50%,-50%) scale(${.9+.25*g})`;}
+function pop(id,lt,s,d=.35){const q=eb(p(lt,s,s+d));$(id).style.opacity=cl(q*1.4);$(id).style.transform=`scale(${q})`;}
+function chart(id,lt,down){const k=p(lt,.1,1.6),pts=[];for(let i=0;i<=20;i++){const pr=i/20;if(pr>k)break;const y=down?(pr<.4?120+Math.sin(pr*14)*20:120+(pr-.4)*480):(380-pr*300+Math.sin(pr*14)*20);pts.push(`${i*40},${Math.max(10,Math.min(410,y))}`)}$(id).setAttribute('points',pts.join(' '))}
+async function render(t){
+ const si=S.findIndex(s=>t>=s[1]&&t<s[2]);
+ S.forEach((s,i)=>$(s[0]).style.display=i===si?'block':'none');
+ const [id,a,z]=S[si];const sc=$(id),lt=t-a;
+ // transition punch
+ const q=eo(p(lt,0,.22));sc.style.transform=`scale(${1.18-.18*q})`;sc.style.filter=`blur(${(1-q)*10}px)`;$('flash').style.opacity=si>0?Math.max(0,.55*(1-lt/.12)):0;
+ // stock frame
+ const img=sc.querySelector('.stk');if(img){const sh=+img.dataset.shot,base=ST[sh]||0,n=ST.n||90,f=Math.min(n-1,Math.floor(lt*FPS*0.9));const src=`stock/s${sh}/${String(f+1).padStart(4,'0')}.jpg`;if(img.getAttribute('src')!==src){img.src=src;await img.decode().catch(()=>{})}img.style.transform=`scale(${1.05+lt*.03})`}
+ // per scene
+ if(id==='s1'){const k=eb(p(lt,.05,.4));$('s1t').style.transform=`scale(${k}) rotate(${(1-k)*-4}deg)`}
+ if(id==='s2'){chart('s2l',lt,true);const sh=lt>.9&&lt<1.3?Math.sin(lt*90)*10:0;$('s2t').style.transform=`translateX(${sh}px) scale(${eb(p(lt,.6,1))})`}
+ if(id==='s3'){const k=eb(p(lt,.1,.5));$('cal').style.transform=`rotate(${(1-k)*-25}deg) scale(${k})`}
+ if(id==='s4'){vix(sc,t,lt,1.0);pop('s4s',lt,2.8)}
+ if(id==='s5'){[['x1',.9],['x2',1.3],['x3',1.7]].forEach(([x,s])=>{const k=p(lt,s,s+.2);$(x).style.opacity=.45+.55*k;$(x).style.textDecoration=k>.5?'line-through':'none'})}
+ if(id==='s6'){const k=eo(p(lt,.05,.35));$('s6t').style.transform=`translateY(${(1-k)*80}px)`;$('s6t').style.opacity=k}
+ if(id==='s7'){[...grid.children].forEach((d,i)=>{const k=p(lt,.5+i*.12,.7+i*.12);d.style.filter=`grayscale(${k}) brightness(${1-.6*k})`;d.style.transform=`scale(${1-.06*k})`});pop('s7s',lt,1.7)}
+ if(id==='s8'){vix(sc,t,lt,1.18);const k=eb(p(lt,.05,.4));$('s8t').style.transform=`scale(${k})`}
+ if(id==='s9'){const k=eo(p(lt,.9,1.2));$('tgk').style.left=(9+74*k)+'px';$('tg').style.background=k>.5?'#c6f36b':'#3a3150'}
+ if(id==='s10'){chart('s10l',lt,false);$('s10t').style.transform=`scale(${eb(p(lt,.5,.9))})`}
+ if(id==='s11'){vix(sc,t,lt,1.0);pop('c1',lt,.9);pop('c2',lt,1.9);pop('c3',lt,3.1)}
+ if(id==='s12'){pop('s12b',lt,.4);$('s12b').style.transform+=` scale(${1+.05*Math.sin(lt*8)})`}
+ if(id==='s13'){vix(sc,t,lt,1.08);pop('s13b',lt,.15,.4)}
+ $('bar').style.width=(t/35.5*1080)+'px';
+ // captions
+ let ci=-1;for(let i=0;i<chunks.length;i++){const st=W[chunks[i][0]][1]-.05,en=i+1<chunks.length?W[chunks[i+1][0]][1]-.05:33.8;if(t>=st&&t<en){ci=i;break}}
+ if(ci>=0){const c=chunks[ci];$('cap').innerHTML=c.map(i=>{const w=W[i],on=t>=w[1]-.03,k=KEY.test(w[0]);return `<span class="${k&&on?'on':''}" style="opacity:${on?1:0};transform:scale(${on?(k?1.12:1):.6})">${w[0]}</span>`}).join(' ')}else $('cap').innerHTML='';
+}
+window.render=render;
+</script></body></html>

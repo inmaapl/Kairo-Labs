@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Anton&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0e;font-family:"Space Grotesk",sans-serif;color:#fff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:-40px}
+.hd{position:absolute;left:0;right:0;text-align:center}
+#bub{position:absolute;left:50%;top:70px;white-space:nowrap;transform:translateX(-50%);background:#fff;color:#111;border-radius:999px;padding:12px 26px 12px 14px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#bub i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#bba8f7,#7357d8)}
+#bub small{display:block;font-size:20px;color:#777;font-weight:500}
+#bub b{font-size:28px}
+#esp{top:178px;font-size:52px;font-weight:700}
+#cl{top:232px;font-family:Anton,sans-serif;font-size:190px;line-height:1;letter-spacing:.01em;background:linear-gradient(180deg,#fff 0%,#d9d9e0 38%,#8d8d99 52%,#f2f2f5 70%,#a7a7b3 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+#ed{top:438px;font-family:"Instrument Serif",serif;font-style:italic;font-size:66px;color:#e9e9ee}
+.card{position:absolute;overflow:hidden;border-radius:30px;background:#ddd;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.card img.v{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:16px;left:16px;background:#111;color:#fff;font-size:20px;font-weight:700;padding:6px 14px;border-radius:999px;z-index:5;letter-spacing:.06em}
+#before{left:44px;top:600px;width:340px;height:604px;transform:rotate(-4deg)}
+#after{left:410px;top:540px;width:630px;height:1120px}
+#after .tag{background:#c6f36b;color:#111}
+#inner{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#skill{position:absolute;right:16px;top:16px;background:#fff;color:#111;font-size:20px;font-weight:700;padding:6px 14px;border-radius:999px;z-index:5}
+#term{position:absolute;left:34px;top:1250px;width:356px;background:#121216;border:2px solid #2b2b33;border-radius:22px;padding:18px 22px;font-family:ui-monospace,Menlo,monospace;font-size:18px;color:#cfcfd6;box-shadow:0 20px 50px rgba(0,0,0,.6);z-index:20}
+#term .dots span{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px}
+#term p{margin-top:10px;white-space:nowrap}
+#term .sel{color:#c6f36b}
+#foot{position:absolute;bottom:120px;left:0;right:0;text-align:center;font-size:30px;font-weight:700;color:#bba8f7}
+#foot b{color:#c6f36b}
+/* inner (1080x1920 space) */
+.cap{position:absolute;left:60px;right:60px;top:1330px;text-align:center;font-size:92px;font-weight:700;line-height:1.02;letter-spacing:-.02em;text-shadow:0 6px 0 rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.55);z-index:4}
+.cap span{display:inline-block;margin:0 12px}
+.cap .k{color:#c6f36b}
+.st{position:absolute;opacity:0;z-index:3;font-weight:700;white-space:nowrap}
+.pill{background:#fff;color:#111;border-radius:999px;padding:22px 44px;font-size:64px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.pill.l{background:#c6f36b}
+.pill.r{background:#ff5c78;color:#fff}
+.big{font-family:Anton,sans-serif;font-size:250px;color:#c6f36b;text-shadow:0 10px 0 rgba(0,0,0,.35);letter-spacing:.01em}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+svg.sw{position:absolute;left:0;top:0;z-index:2}
+</style></head><body>
+<div id="st">
+ <canvas id="bg" width="1160" height="2000"></canvas>
+ <div id="bub"><i></i><div><small>usuario · hace 2 h</small><b>La IA no puede hacer este efecto.</b></div></div>
+ <div class="hd" id="esp">Espera…</div>
+ <div class="hd" id="cl">CLAUDE</div>
+ <div class="hd" id="ed">¿ha editado esto?</div>
+
+ <div class="card" id="before"><div class="tag">ANTES</div><img class="v" id="vb"></div>
+ <div class="card" id="after"><div class="tag">DESPUÉS</div><div id="skill">✳︎ Claude</div>
+  <div id="inner">
+   <img class="v" id="va" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover">
+   <svg class="sw" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="swp" d="M-40 1180 C 220 900, 420 1380, 640 1060 S 1000 760, 1140 980" fill="none" stroke="#c6f36b" stroke-width="34" stroke-linecap="round"/></svg>
+   <div class="st pill r" id="e1" style="left:140px;top:420px">📉 perdiendo clientes</div>
+   <div class="st pill" id="e2" style="left:200px;top:420px">🎥 <s>grabarte</s></div>
+   <div class="st big" id="e3" style="left:0;right:0;top:130px;text-align:center">IA</div>
+   <div class="st pill l" id="e4a" style="left:80px;top:980px">🙂 tu cara</div>
+   <div class="st pill l" id="e4b" style="left:600px;top:1110px">🎙️ tu voz</div>
+   <div class="st pill" id="e5" style="left:160px;top:440px">☕ tú, a lo importante</div>
+   <div class="st pill" id="e6a" style="left:90px;top:420px">💡 tu idea</div>
+   <div class="st pill" id="e6b" style="left:520px;top:560px">🎨 tu estilo</div>
+   <div class="st pill l" id="e7a" style="left:70px;top:420px">Reels</div>
+   <div class="st pill l" id="e7b" style="left:390px;top:330px">TikTok</div>
+   <div class="st pill l" id="e7c" style="left:720px;top:430px">Shorts</div>
+   <div class="st big" id="e8" style="left:0;right:0;top:300px;text-align:center;font-size:210px;color:#fff">ASÍ DE <span style="color:#c6f36b">FÁCIL</span></div>
+   <div class="st" id="e9" style="left:0;right:0;top:330px;text-align:center;font-size:150px"><span class="serif" style="color:#fff">¿Te imaginas?</span></div>
+   <div class="cap" id="cap"></div>
+  </div>
+ </div>
+ <div id="term"><div class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+  <p>¿Renderizar <b style="color:#fff">laia_final.mp4</b>?</p><p id="o1">› 1. Sí</p><p id="o2">  2. Sí, y no volver a preguntar</p><p>  3. No</p></div>
+ <div id="foot">Clon<b>IA</b> · @clubclonia</div>
+</div>
+<script>
+const W=window.WORDS,FPS=30,NF=window.NF||800;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3),eb=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+$('inner').style.transform=`scale(${630/1080})`;
+const KEY=/^(negocio|clientes|tranquila|grabarte|inteligencia|artificial|cara|voz|importante|idea|estilo|minutos|publicar|fácil|cámara)/i;
+const chunks=[];let cur=[];W.forEach((w,i)=>{cur.push(i);if(cur.length>=3||/[.,…?:]$/.test(w[0])){chunks.push(cur);cur=[]}});if(cur.length)chunks.push(cur);
+const bg=$('bg').getContext('2d');
+function drawBg(t){const g=bg;g.fillStyle='#0b0b0e';g.fillRect(0,0,1160,2000);
+ for(let i=0;i<46;i++){const x=i*26,ph=Math.sin(i*1.7+t*1.4)*.5+.5,w=10+12*Math.abs(Math.sin(i*2.3));const gr=g.createLinearGradient(x,0,x+w,0);const a=.08+.32*ph*Math.abs(Math.sin(i*.9+t*.6));gr.addColorStop(0,`rgba(255,255,255,0)`);gr.addColorStop(.5,`rgba(220,220,235,${a})`);gr.addColorStop(1,`rgba(255,255,255,0)`);g.fillStyle=gr;g.fillRect(x,0,w,2000)}
+ const vg=g.createRadialGradient(580,1000,200,580,1000,1100);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=vg;g.fillRect(0,0,1160,2000)}
+function st(id,t,a,z,mode='pop'){const e=$(id);const i=p(t,a,a+.3),o=1-p(t,z-.2,z),v=Math.min(eb(i),o);e.style.opacity=cl(Math.min(i*1.6,o));e.style.transform=`scale(${Math.max(0,v)}) rotate(${(1-cl(i))*-8}deg)`}
+async function setImg(el,src){if(el.getAttribute('src')!==src){el.src=src;await el.decode().catch(()=>{})}}
+async function render(t){
+ drawBg(t);
+ const f=Math.min(NF,Math.max(1,Math.floor(t*FPS)+1)),src=`fr/${String(f).padStart(4,'0')}.jpg`;
+ await setImg($('vb'),src);await setImg($('va'),src);
+ // header intro
+ const h=eb(p(t,0,.45));$('cl').style.transform=`scale(${.6+.4*h})`;$('cl').style.opacity=cl(h);
+ $('ed').style.opacity=eo(p(t,.3,.6));$('esp').style.opacity=eo(p(t,.1,.35));$('bub').style.transform=`translateX(-50%) translateY(${(1-eo(p(t,0,.4)))*-60}px)`;
+ // after camera zooms
+ let z=1, ox=0, oy=0;
+ const zones=[[0,2.4,1.1],[2.4,4.5,1.2],[4.9,6.9,1.0],[7.0,10.8,1.1],[11.0,12.9,1.24],[13.1,15.3,1.05],[15.5,17.9,1.12],[18.3,19.4,1.32],[19.6,26,1.0]];
+ for(const [a,b,zz] of zones){if(t>=a&&t<b){const k=eo(p(t,a,a+.25));z=1+(zz-1)*k+(zz>1?.015*(t-a):0)}}
+ if(t>=19.6)z=1+(t-19.6)*.03;
+ $('va').style.transform=`scale(${z})`;$('va').style.transformOrigin='50% 32%';
+ // swoosh draw
+ const sw=$('swp'),L=1600;sw.style.strokeDasharray=L;let d=1;
+ for(const [a] of [[0],[7.0],[18.3]]){if(t>=a&&t<a+1.2){d=1-eo(p(t,a,a+.7));if(t>a+.8)d=-eo(p(t,a+.8,a+1.2))}}
+ sw.style.strokeDashoffset=L*d;sw.style.opacity=(d>-0.99&&d<0.99)?1:0;
+ // stickers
+ st('e1',t,3.0,4.45);st('e2',t,6.3,6.95);st('e3',t,7.4,8.6);st('e4a',t,9.85,10.95);st('e4b',t,10.45,10.95);st('e5',t,12.2,13.1);
+ st('e6a',t,13.6,15.4);st('e6b',t,14.7,15.4);st('e7a',t,16.4,18.2);st('e7b',t,16.65,18.2);st('e7c',t,16.9,18.2);st('e8',t,18.3,19.35);st('e9',t,19.8,21.5);
+ // captions (hide during big words)
+ let ci=-1;for(let i=0;i<chunks.length;i++){const s=W[chunks[i][0]][1]-.05,e=i+1<chunks.length?W[chunks[i+1][0]][1]-.05:23.6;if(t>=s&&t<e){ci=i;break}}
+ if(ci>=0&&!(t>=18.3&&t<19.4)){const c=chunks[ci];$('cap').innerHTML=c.map(i=>{const w=W[i],on=t>=w[1]-.03,k=KEY.test(w[0]);return `<span class="${k?'k':''}" style="opacity:${on?1:0};transform:translateY(${on?0:20}px) scale(${on?(k?1.1:1):.8})">${w[0]}</span>`}).join(' ')}else $('cap').innerHTML='';
+ // terminal selection blink
+ const s=Math.floor(t*1.2)%2===0;$('o1').className=s?'sel':'';
+ // before card subtle float
+ $('before').style.transform=`rotate(-4deg) translateY(${Math.sin(t*1.3)*6}px)`;
+ $('after').style.transform=`translateY(${Math.sin(t*1.1+1)*5}px)`;
+}
+window.render=render;
+</script></body></html>
