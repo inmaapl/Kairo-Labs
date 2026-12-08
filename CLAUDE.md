@@ -19,6 +19,11 @@ Identidad visual: **morado**, textos clave **grandes**. Referencia de perfil: @n
 - Nada de bancos de imágenes sin licencia ni quitar marcas de agua.
 - No tocar el código de Viralix desde este proyecto.
 
+## Decisiones confirmadas por Inma (8/12/2026). Mandan sobre los traspasos
+- **Vídeos de Cristina = EDITADOS.** Flujo: 1) sincronización labial en HeyGen (una escena/look por vídeo y por día, sin mezclar escenas) → 2) edición: identidad morada, subtítulos grandes palabra por palabra, tarjetas o motion graphics, música y efectos, con un volumen medio de unos −11,5 dB. La regla «solo sincronización labial, sin edición» de `studio-clones/docs/HANDOFF.md` queda **anulada**.
+- **Voz de Cristina = «Cristina · voz natural 20 años»** (`429460e82451437895686a8d2228def9`). No usar la voz clonada `e5054ec7437d448f963958dce39555c1`.
+- Nunca usar el gemelo digital en movimiento de Inma ni decir quién creó a los clones.
+
 ## Traspasos detallados (léelos antes de trabajar)
 Vienen de dos conversaciones anteriores. Las rutas `/tmp/...` que aparecen en ellos eran temporales y **ya no existen**: los archivos están en Google Drive, carpeta «Kairo Labs — Operaciones» → «Traspaso Claude — Cristina y Clonia (8 dic 2026)».
 
